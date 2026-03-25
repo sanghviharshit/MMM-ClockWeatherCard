@@ -1,0 +1,287 @@
+.weather-card {
+	min-width: 400px;
+}
+
+/* Current weather - top section */
+.weather-card-current {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 25px;
+}
+
+/* Large weather icon (left) */
+.weather-card-icon {
+	flex: 0 0 35%;
+	text-align: center;
+}
+
+/* Info panel (right) */
+.weather-card-info {
+	flex: 1;
+	text-align: center;
+}
+
+/* "Sunny, 16°" line */
+.weather-card-summary-line {
+	font-size: 1.1rem;
+	color: var(--color-text, #999);
+	margin-bottom: 2px;
+}
+
+/* Large clock */
+.weather-card-clock {
+	font-size: 3.5rem;
+	font-weight: 300;
+	color: var(--color-text-bright, #ddd);
+	line-height: 1.1;
+}
+
+/* Date */
+.weather-card-date {
+	font-size: 1rem;
+	color: var(--color-text, #999);
+	margin-bottom: 2px;
+}
+
+/* Details (feels-like, humidity) */
+.weather-card-details {
+	font-size: 0.8rem;
+	color: var(--color-text-dimmed, #666);
+	margin-top: 4px;
+}
+
+/* Forecast section */
+.weather-card-forecast {
+	margin-top: 10px;
+}
+
+/* Each forecast row */
+.weather-card-forecast-row {
+	display: flex;
+	align-items: center;
+	padding: 6px 0;
+	font-size: 0.9rem;
+	color: var(--color-text, #999);
+}
+
+/* Day label */
+.forecast-day {
+	width: 48px;
+	flex-shrink: 0;
+}
+
+/* Weather icon in forecast row */
+.forecast-icon {
+	width: 28px;
+	flex-shrink: 0;
+	text-align: center;
+	font-size: 0.95rem;
+}
+
+/* Low/High temp labels */
+.forecast-temp-low,
+.forecast-temp-high {
+	width: 36px;
+	flex-shrink: 0;
+	text-align: right;
+	font-size: 0.85rem;
+	color: var(--color-text-dimmed, #666);
+}
+
+.forecast-temp-high {
+	color: var(--color-text, #999);
+}
+
+/* Temperature bar - full width gray background (pill shape) */
+.forecast-bar-container {
+	flex: 1;
+	height: 12px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+	position: relative;
+	margin: 0 10px;
+}
+
+/* Filled gradient portion */
+.forecast-bar {
+	height: 100%;
+	border-radius: 6px;
+	position: absolute;
+	top: 0;
+	min-width: 6px;
+}
+
+/* Current temperature dot - ring/outline style */
+.forecast-bar-dot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.9);
+	border: 2px solid rgba(100, 100, 100, 0.6);
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+	box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   SVG Weather Icon Styles & Animations
+   ============================================ */
+
+.wc-icon {
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.wc-icon-large {
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Sun rays rotation */
+.wc-icon-large .wc-sun-rays {
+	animation: wc-spin 12s linear infinite;
+	transform-origin: 50% 50%;
+}
+
+@keyframes wc-spin {
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
+}
+
+/* Cloud gentle drift */
+.wc-icon-large .wc-cloud-drift {
+	animation: wc-drift 6s ease-in-out infinite;
+}
+
+@keyframes wc-drift {
+	0%, 100% { transform: translateX(0); }
+	50% { transform: translateX(4px); }
+}
+
+/* Rain drops falling */
+.wc-icon-large .wc-rain line {
+	animation: wc-fall 1.2s ease-in infinite;
+}
+
+.wc-icon-large .wc-rain line:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.wc-icon-large .wc-rain line:nth-child(2) {
+	animation-delay: 0.4s;
+}
+
+.wc-icon-large .wc-rain line:nth-child(3) {
+	animation-delay: 0.8s;
+}
+
+@keyframes wc-fall {
+	0% { opacity: 1; transform: translateY(0); }
+	80% { opacity: 0.6; transform: translateY(6px); }
+	100% { opacity: 0; transform: translateY(8px); }
+}
+
+/* Snow floating */
+.wc-icon-large .wc-snow circle {
+	animation: wc-float 2.5s ease-in-out infinite;
+}
+
+.wc-icon-large .wc-snow circle:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.wc-icon-large .wc-snow circle:nth-child(2) {
+	animation-delay: 0.8s;
+}
+
+.wc-icon-large .wc-snow circle:nth-child(3) {
+	animation-delay: 1.6s;
+}
+
+@keyframes wc-float {
+	0%, 100% { opacity: 0.9; transform: translateY(0) translateX(0); }
+	50% { opacity: 0.5; transform: translateY(5px) translateX(3px); }
+}
+
+/* Fog pulsing */
+.wc-icon-large .wc-fog line {
+	animation: wc-fog-pulse 4s ease-in-out infinite;
+}
+
+.wc-icon-large .wc-fog line:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.wc-icon-large .wc-fog line:nth-child(2) {
+	animation-delay: 1s;
+}
+
+.wc-icon-large .wc-fog line:nth-child(3) {
+	animation-delay: 2s;
+}
+
+.wc-icon-large .wc-fog line:nth-child(4) {
+	animation-delay: 3s;
+}
+
+@keyframes wc-fog-pulse {
+	0%, 100% { opacity: 0.4; }
+	50% { opacity: 0.8; }
+}
+
+/* Wind flowing */
+.wc-icon-large .wc-wind path {
+	animation: wc-blow 3s ease-in-out infinite;
+}
+
+.wc-icon-large .wc-wind path:nth-child(1) {
+	animation-delay: 0s;
+}
+
+.wc-icon-large .wc-wind path:nth-child(2) {
+	animation-delay: 0.5s;
+}
+
+.wc-icon-large .wc-wind path:nth-child(3) {
+	animation-delay: 1s;
+}
+
+@keyframes wc-blow {
+	0% { opacity: 0.3; transform: translateX(-4px); }
+	50% { opacity: 0.9; transform: translateX(4px); }
+	100% { opacity: 0.3; transform: translateX(-4px); }
+}
+
+/* Stars twinkling */
+.wc-icon-large .wc-star {
+	animation: wc-twinkle 3s ease-in-out infinite;
+}
+
+.wc-icon-large .wc-star-1 {
+	animation-delay: 0s;
+}
+
+.wc-icon-large .wc-star-2 {
+	animation-delay: 1s;
+}
+
+.wc-icon-large .wc-star-3 {
+	animation-delay: 2s;
+}
+
+@keyframes wc-twinkle {
+	0%, 100% { opacity: 0.2; }
+	50% { opacity: 0.8; }
+}
+
+/* Moon gentle glow */
+.wc-icon-large .wc-moon path {
+	animation: wc-glow 5s ease-in-out infinite;
+}
+
+@keyframes wc-glow {
+	0%, 100% { opacity: 0.8; }
+	50% { opacity: 0.95; }
+}
